@@ -1,0 +1,9 @@
+{
+  "name": "knights-tour",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple implementation of the Knight's Tour puzzle with interactive gameplay and an optional solver.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

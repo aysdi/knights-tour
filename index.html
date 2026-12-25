@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>knight's tour</title>
+    <link rel="icon" href="assets/pixel-knight.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="solver.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>knight's tour</h1>
+    <p class="hint">visit every square exactly once. click any square to start.</p>
+    <button class="button" id="reset-button">reset</button>
+    <button class="button hidden" id="undo-button">undo</button>
+    <button class="button hidden" id="solve-button">solve</button>
+</header>
+<div class="game">
+    <div class="board"></div>
+</div>
+<div id="counter" class="counter"></div>
+<div id="message" class="message" role="status"></div>
+</body>
+</html>
