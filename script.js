@@ -1,8 +1,6 @@
 // User interface: draws the board and reacts to clicks.
 // The puzzle logic itself is in solver.js.
 
-const ANIMATION_DELAY = 200;
-
 // All squares visited so far. The knight stands on the last one.
 let path = [];
 let animationTimeout = null;
@@ -11,6 +9,7 @@ const boardElement = document.querySelector(".board");
 const resetButton = document.getElementById("reset-button");
 const undoButton = document.getElementById("undo-button");
 const solveButton = document.getElementById("solve-button");
+const speedSlider = document.getElementById("speed-slider");
 const counter = document.getElementById("counter");
 const messageBox = document.getElementById("message");
 
@@ -134,13 +133,19 @@ function animateTour(solution) {
     function moveNext() {
         path.push(solution[path.length]);
 
-        animationTimeout = isComplete() ? null : setTimeout(moveNext, ANIMATION_DELAY);
+        animationTimeout = isComplete() ? null : setTimeout(moveNext, getAnimationDelay());
         render();
 
         if (isComplete()) checkGameState();
     }
 
     moveNext();
+}
+
+// The slider value is the number of moves per second.
+// It is read before every move, so it also works while the animation is running.
+function getAnimationDelay() {
+    return 1000 / Number(speedSlider.value);
 }
 
 function stopAnimation() {

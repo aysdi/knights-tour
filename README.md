@@ -9,6 +9,7 @@ A small browser game about a classic chess puzzle: move the knight so that it vi
 - Play the puzzle yourself, legal moves are highlighted
 - Undo moves or start again at any time
 - Let the solver finish the tour from your current position, your own moves stay on the board
+- Change the speed of the solver animation with a slider
 - Works on phones too
 
 ## How the solver works
